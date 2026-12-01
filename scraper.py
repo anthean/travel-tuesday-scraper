@@ -50,52 +50,142 @@ ROUTES = [
     {
         "label": "Tokyo",
         "dest_airports": [[Airport.NRT, 0], [Airport.HND, 0]],
-        "target": 1200,   # $600/pp × 2
-        "good": 1600,     # $800/pp × 2
+        "target": 1200,   # ≤$600/pp
+        "good": 1600,     # ≤$800/pp
     },
     {
         "label": "Ho Chi Minh City",
         "dest_airports": [[Airport.SGN, 0]],
-        "target": 1200,   # $600/pp × 2
-        "good": 1600,     # $800/pp × 2
+        "target": 1200,   # ≤$600/pp
+        "good": 1300,     # ≤$650/pp
     },
     {
         "label": "Nha Trang",
         "dest_airports": [[Airport.CXR, 0]],
-        "target": 1200,   # $600/pp × 2
-        "good": 1600,     # $800/pp × 2
+        "target": 1200,   # ≤$600/pp
+        "good": 1600,     # ≤$800/pp
+    },
+    {
+        "label": "Seoul",
+        "dest_airports": [[Airport.ICN, 0]],
+        "target": 1200,   # ≤$600/pp
+        "good": 1600,     # ≤$800/pp
     },
     {
         "label": "Mexico City",
         "dest_airports": [[Airport.MEX, 0]],
-        "target": 400,    # $200/pp × 2
-        "good": 500,      # $250/pp × 2
+        "target": 400,    # ≤$200/pp
+        "good": 500,      # ≤$250/pp
     },
 ]
 
-# 7-day trip windows after Feb 2027
+# Blackout dates — DO NOT search flights overlapping these
+# Feb 26 – Mar 3, 2027 (user blocked)
+# May 12 – May 23, 2027 (user booked)
+
+# 7-day trip windows (avoiding blackouts)
 DATE_WINDOWS_7D = [
     ("2027-03-15", "2027-03-22"),
+    ("2027-03-22", "2027-03-29"),
+    ("2027-04-05", "2027-04-12"),
     ("2027-04-12", "2027-04-19"),
-    ("2027-05-10", "2027-05-17"),
+    ("2027-04-26", "2027-05-03"),
+    ("2027-05-03", "2027-05-10"),   # ends before 5/12
+    ("2027-05-24", "2027-05-31"),   # starts after 5/23
+    ("2027-06-01", "2027-06-08"),
     ("2027-09-13", "2027-09-20"),
     ("2027-10-11", "2027-10-18"),
 ]
 
-# 4-5 day trip windows (shorter getaway)
+# 4-5 day trip windows (avoiding blackouts)
 DATE_WINDOWS_SHORT = [
     ("2027-03-15", "2027-03-19"),
+    ("2027-03-22", "2027-03-26"),
+    ("2027-04-05", "2027-04-09"),
     ("2027-04-12", "2027-04-16"),
-    ("2027-05-10", "2027-05-14"),
+    ("2027-04-26", "2027-04-30"),
+    ("2027-05-03", "2027-05-07"),   # ends before 5/12
+    ("2027-05-24", "2027-05-28"),   # starts after 5/23
     ("2027-09-13", "2027-09-17"),
     ("2027-10-11", "2027-10-15"),
 ]
 
 DATE_WINDOWS = DATE_WINDOWS_7D + DATE_WINDOWS_SHORT
 
+# Solo trip routes (1 person) — December + dates around blackouts
+SOLO_ROUTES = [
+    {
+        "label": "Tokyo",
+        "dest_airports": [[Airport.NRT, 0], [Airport.HND, 0]],
+        "alert_under": 700,
+        "code": "TYO",
+    },
+    {
+        "label": "Ho Chi Minh City",
+        "dest_airports": [[Airport.SGN, 0]],
+        "alert_under": 600,
+        "code": "SGN",
+    },
+    {
+        "label": "Nha Trang",
+        "dest_airports": [[Airport.CXR, 0]],
+        "alert_under": 600,
+        "code": "CXR",
+    },
+    {
+        "label": "Da Nang",
+        "dest_airports": [[Airport.DAD, 0]],
+        "alert_under": 600,
+        "code": "DAD",
+    },
+    {
+        "label": "Mexico City",
+        "dest_airports": [[Airport.MEX, 0]],
+        "alert_under": 350,
+        "code": "MEX",
+    },
+]
+
+# December 2026 dates
+DEC_DATES = [
+    ("2026-12-06", "2026-12-13"),
+    ("2026-12-06", "2026-12-10"),
+    ("2026-12-08", "2026-12-15"),
+    ("2026-12-13", "2026-12-20"),
+    ("2026-12-13", "2026-12-17"),
+    ("2026-12-15", "2026-12-22"),
+    ("2026-12-20", "2026-12-27"),
+    ("2026-12-26", "2027-01-02"),
+    ("2026-12-26", "2026-12-30"),
+]
+
+# Solo dates around blackouts (avoiding Feb 26-Mar 3 and May 12-23)
+SOLO_EXTRA_DATES = [
+    ("2027-03-15", "2027-03-22"),
+    ("2027-03-15", "2027-03-19"),
+    ("2027-03-22", "2027-03-29"),
+    ("2027-04-05", "2027-04-12"),
+    ("2027-04-12", "2027-04-19"),
+    ("2027-04-12", "2027-04-16"),
+    ("2027-04-26", "2027-05-03"),
+    ("2027-05-03", "2027-05-10"),
+    ("2027-05-03", "2027-05-07"),
+    ("2027-05-24", "2027-05-31"),
+    ("2027-05-24", "2027-05-28"),
+    ("2027-06-01", "2027-06-08"),
+    ("2027-09-13", "2027-09-20"),
+    ("2027-10-11", "2027-10-18"),
+]
+
+SOLO_ALL_DATES = DEC_DATES + SOLO_EXTRA_DATES
+
 PASSENGERS = 2
 DEFAULT_INTERVAL = 180  # 3 minutes
 CHASE_CPP = 0.015       # Chase Sapphire Reserve: 1.5 cents per point
+
+# The fli API returns base fares without taxes/fees.
+# Real booking prices (Kayak/Google) are ~1.58x higher.
+PRICE_CORRECTION = 1.577
 
 LOG_FILE = Path(__file__).parent / "prices.json"
 BEST_FILE = Path(__file__).parent / "best_prices.json"
@@ -130,6 +220,14 @@ WEATHER = {
         10: (2, "Transition"),     11: (3, "Rainy season"),
         12: (3, "Rainy, storms"),   1: (3, "Rainy, cool"),
     },
+    "Seoul": {
+        3: (1, "Cherry blossoms"),  4: (1, "Spring, mild"),
+        5: (1, "Warm, pleasant"),  10: (1, "Fall foliage"),
+        11: (2, "Cool, crisp"),     9: (2, "Warm, some rain"),
+        6: (3, "Monsoon starts"),   7: (3, "Hot, monsoon"),
+        8: (3, "Hot, humid"),      12: (3, "Cold, dry"),
+        1: (3, "Cold, freezing"),   2: (3, "Cold"),
+    },
     "Mexico City": {
         3: (1, "Warm, dry"),        4: (1, "Warm, dry"),
         5: (1, "Warm, dry"),       11: (2, "Cool, dry"),
@@ -161,6 +259,7 @@ DEST_CODES = {
     "Tokyo": "TYO",
     "Ho Chi Minh City": "SGN",
     "Nha Trang": "CXR",
+    "Seoul": "ICN",
     "Mexico City": "MEX",
 }
 
@@ -248,7 +347,7 @@ def push_html():
         pass
 
 
-def write_html(check_results: list[dict], session_best: dict, check_num: int, ts: datetime):
+def write_html(check_results: list[dict], session_best: dict, check_num: int, ts: datetime, solo_results: list[dict] = None):
     """Write a live deals HTML page with clickable booking links."""
     rows_html = ""
     sorted_results = sorted(
@@ -318,6 +417,7 @@ def write_html(check_results: list[dict], session_best: dict, check_num: int, ts
     # Group results by country and trip length
     japan_7d = []
     japan_short = []
+    korea_all = []
     vietnam_all = []
     mexico_all = []
     for r in sorted_results:
@@ -328,6 +428,8 @@ def write_html(check_results: list[dict], session_best: dict, check_num: int, ts
                 japan_7d.append(r)
             else:
                 japan_short.append(r)
+        elif dest == "Seoul":
+            korea_all.append(r)
         elif dest in ("Ho Chi Minh City", "Nha Trang"):
             vietnam_all.append(r)
         elif dest == "Mexico City":
@@ -386,8 +488,48 @@ def write_html(check_results: list[dict], session_best: dict, check_num: int, ts
 
     japan_7d_table = build_table(japan_7d, 0)
     japan_short_table = build_table(japan_short, 1)
-    vietnam_table = build_table(vietnam_all, 2)
-    mexico_table = build_table(mexico_all, 3)
+    korea_table = build_table(korea_all, 2)
+    vietnam_table = build_table(vietnam_all, 3)
+    mexico_table = build_table(mexico_all, 4)
+
+    # Solo tab — build a separate table for 1-person results
+    solo_sorted = sorted(
+        [r for r in (solo_results or []) if r.get("price")],
+        key=lambda r: weather_rank_score(r["price"], r.get("weather_score", 2)),
+    )
+
+    def build_solo_table(results_list):
+        if not results_list:
+            return '<p style="color:var(--muted);padding:1rem;">No solo results yet — waiting for next scan.</p>'
+        results_list = sorted(results_list, key=lambda r: weather_rank_score(r["price"], r.get("weather_score", 2)))
+        tbl = '<div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Price (1 pax)</th><th>City</th><th>Dates</th><th>Season</th><th>From</th><th>Stops</th><th>Airlines</th><th>Chase Pts</th><th>Book Now</th></tr></thead><tbody>'
+        for i, r in enumerate(results_list, 1):
+            price = r["price"]
+            dest = r["route"]
+            dates = r["dates"]
+            origin = r.get("origin", "LAX")
+            stops = r.get("stops", "?")
+            airlines = r.get("airlines", "—")
+            pts = chase_pts(price)
+            code = r.get("code", DEST_CODES.get(dest, ""))
+            dep_date = dates.split(" → ")[0].strip() if " → " in dates else ""
+            ret_date = dates.split(" → ")[1].strip() if " → " in dates else ""
+            kayak_url = f"https://www.kayak.com/flights/{origin}-{code}/{dep_date}/{ret_date}/1adults?sort=price_a"
+            google_url = f"https://www.google.com/travel/flights?q=Flights+from+{origin}+to+{code}+on+{dep_date}+through+{ret_date}+1+adult"
+            ws = r.get("weather_score", 2)
+            wd = r.get("weather_desc", "")
+            if ws == 1:
+                weather_html = f'<span class="badge buy">Best</span> <span style="font-size:0.68rem;color:var(--muted)">{wd}</span>'
+            elif ws == 2:
+                weather_html = f'<span class="badge good">OK</span> <span style="font-size:0.68rem;color:var(--muted)">{wd}</span>'
+            else:
+                weather_html = f'<span class="badge" style="background:var(--red);color:var(--bg);border:1px solid var(--red)">Avoid</span> <span style="font-size:0.68rem;color:var(--muted)">{wd}</span>'
+            row_class = "buy-row" if price <= 500 else ("good-row" if price <= 700 else "")
+            tbl += f'<tr class="{row_class}"><td class="rank">{i}</td><td class="price">${price:,.0f}</td><td>{dest}</td><td>{dates}</td><td style="min-width:120px">{weather_html}</td><td>{origin}</td><td>{stops}</td><td class="airlines">{airlines}</td><td class="pts">{pts:,}</td><td class="links"><a href="{kayak_url}" target="_blank">Kayak</a> <a href="{google_url}" target="_blank">Google</a></td></tr>\n'
+        tbl += '</tbody></table></div>'
+        return tbl
+
+    solo_table_html = build_solo_table(solo_sorted)
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -450,9 +592,11 @@ def write_html(check_results: list[dict], session_best: dict, check_num: int, ts
 
   <div class="tabs">
     <button class="tab active" onclick="showTab('japan')">Japan <span class="count">{len(japan_7d) + len(japan_short)}</span></button>
+    <button class="tab" onclick="showTab('korea')">Korea <span class="count">{len(korea_all)}</span></button>
     <button class="tab" onclick="showTab('vietnam')">Vietnam <span class="count">{len(vietnam_all)}</span></button>
     <button class="tab" onclick="showTab('mexico')">Mexico <span class="count">{len(mexico_all)}</span></button>
-    <button class="tab" onclick="showTab('all')">All <span class="count">{len(sorted_results)}</span></button>
+    <button class="tab" onclick="showTab('all')">All 2pax <span class="count">{len(sorted_results)}</span></button>
+    <button class="tab" onclick="showTab('solo')" style="border-left:2px solid var(--border);margin-left:0.5rem;padding-left:1.1rem;">Solo (1 pax) <span class="count">{len(solo_sorted)}</span></button>
   </div>
 
   <div class="tab-content active" id="tab-japan">
@@ -461,9 +605,11 @@ def write_html(check_results: list[dict], session_best: dict, check_num: int, ts
     <h3 style="font-family:'Space Mono',monospace;font-size:0.85rem;margin:1.25rem 0 0.5rem;">4-5 Day Trips</h3>
     {japan_short_table}
   </div>
+  <div class="tab-content" id="tab-korea">{korea_table}</div>
   <div class="tab-content" id="tab-vietnam">{vietnam_table}</div>
   <div class="tab-content" id="tab-mexico">{mexico_table}</div>
-  <div class="tab-content" id="tab-all">{build_table(sorted_results, 4)}</div>
+  <div class="tab-content" id="tab-all">{build_table(sorted_results, 5)}</div>
+  <div class="tab-content" id="tab-solo">{solo_table_html}</div>
 
   <h3 style="font-family:'Space Mono',monospace;font-size:0.85rem;margin:1.5rem 0 0.5rem;">Check These Manually (deals the scraper can't catch)</h3>
   <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
@@ -536,13 +682,17 @@ def search_route(searcher: SearchFlights, route: dict, depart: str, ret: str) ->
                 airlines.append(name)
                 seen.add(name)
 
+        if f.price is None:
+            continue
         results.append({
-            "price": f.price,
+            "price": round(f.price * PRICE_CORRECTION),
             "origin": origin_code,
             "stops": f.stops,
             "duration_min": f.duration,
             "airlines": ", ".join(airlines),
         })
+    # Filter out unrealistic flights over 24 hours
+    results = [r for r in results if r["duration_min"] <= 1440]
     return results
 
 
@@ -674,18 +824,20 @@ def run(args):
                                 "time": ts.isoformat(),
                             }
                             save_json(BEST_FILE, all_time_best)
-                            if was and best["price"] < was:
-                                alert("New All-Time Low!",
-                                      f"{route['label']}: ${best['price']:,.0f} "
-                                      f"(was ${was:,.0f}) from {best['origin']}")
+                            # No alert here — only alert on specific thresholds below
 
-                        # Alerts — text + desktop notification
-                        if best["price"] <= route["target"]:
-                            alert("BUY NOW - $650 TARGET HIT!",
-                                  f"{route['label']}: ${best['price']:,.0f} for 2 pax RT from {best['origin']} — {dates_str}")
-                        elif best["price"] <= route["good"]:
-                            alert("GOOD DEAL - Under $800!",
-                                  f"{route['label']}: ${best['price']:,.0f} for 2 pax RT from {best['origin']} — {dates_str}")
+                        # Alerts — ONLY for these specific thresholds, nothing else
+                        is_tokyo = route["label"] == "Tokyo"
+                        is_vietnam = route["label"] in ("Ho Chi Minh City", "Nha Trang")
+                        is_mexico = route["label"] == "Mexico City"
+
+                        if is_tokyo and best["price"] <= 1400 and depart > "2027-03-22":
+                            alert(f"TOKYO DEAL: ${best['price']:,.0f} total!",
+                                  f"${best['price']/2:,.0f}/pp · {best['airlines'][:25]} · {dates_str}")
+                        elif is_vietnam and best["price"] <= 1100:
+                            # Under $1,100 total for 2 pax
+                            alert(f"VIETNAM DEAL: ${best['price']:,.0f} total!",
+                                  f"{route['label']}: ${best['price']/2:,.0f}/pp from {best['origin']} — {dates_str}")
 
                         from datetime import date as date_type
                         d1 = date_type.fromisoformat(depart)
@@ -712,6 +864,66 @@ def run(args):
                     # Small delay between API calls
                     time.sleep(random.uniform(1, 3))
 
+            # Solo searches (1 person) — December + dates around blackouts
+            solo_results = []
+            for route in SOLO_ROUTES:
+                for depart, ret in SOLO_ALL_DATES:
+                    dates_str = f"{depart} → {ret}"
+                    try:
+                        solo_filters = FlightSearchFilters(
+                            passenger_info=PassengerInfo(adults=1),
+                            flight_segments=[
+                                FlightSegment(
+                                    departure_airport=ORIGINS,
+                                    arrival_airport=route["dest_airports"],
+                                    travel_date=depart,
+                                ),
+                                FlightSegment(
+                                    departure_airport=route["dest_airports"],
+                                    arrival_airport=ORIGINS,
+                                    travel_date=ret,
+                                ),
+                            ],
+                            seat_type=SeatType.ECONOMY,
+                            sort_by=SortBy.CHEAPEST,
+                        )
+                        solo_flights = searcher.search(solo_filters)
+                        for sf in solo_flights:
+                            if sf.price is None or sf.duration is None or sf.duration > 1440:
+                                continue
+                            real_price = round(sf.price * PRICE_CORRECTION)
+                            dep_ap = sf.legs[0].departure_airport
+                            dep_name = dep_ap.value if hasattr(dep_ap, "value") else str(dep_ap)
+                            orig = origin_name(dep_name)
+                            air = ", ".join(dict.fromkeys(leg.airline.value for leg in sf.legs))
+                            from datetime import date as date_type
+                            d1 = date_type.fromisoformat(depart)
+                            d2 = date_type.fromisoformat(ret)
+                            trip_days = (d2 - d1).days
+                            w_score, w_desc = get_weather(route["label"], depart)
+
+                            solo_results.append({
+                                "route": route["label"],
+                                "dates": dates_str,
+                                "price": real_price,
+                                "origin": orig,
+                                "stops": sf.stops,
+                                "airlines": air,
+                                "chase_pts": chase_pts(real_price),
+                                "trip_days": trip_days,
+                                "weather_score": w_score,
+                                "weather_desc": w_desc,
+                                "code": route.get("code", ""),
+                            })
+
+                            if real_price <= route["alert_under"]:
+                                alert(f"SOLO DEAL: {route['label']} ${real_price}!",
+                                      f"1 person RT · {air} · {orig} · {dates_str}")
+                            break
+                    except Exception:
+                        pass
+                    time.sleep(random.uniform(1, 2))
+
             # Sort all rows cheapest first and print
             display_rows.sort(key=lambda x: x[0])
             for _, line in display_rows:
@@ -725,7 +937,7 @@ def run(args):
             save_json(LOG_FILE, log)
 
             # Write live HTML dashboard
-            write_html(check_results, session_best, check_num, ts)
+            write_html(check_results, session_best, check_num, ts, solo_results)
 
             # Session summary
             print(f"\n  {W}── Session Best (across all checks) ──{X}")

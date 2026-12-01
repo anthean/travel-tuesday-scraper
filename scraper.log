@@ -1,0 +1,16 @@
+
+[1m[96m✈  Travel Tuesday Flight Price Monitor[0m
+   Source: Google Flights (via fli — no browser needed)
+   Origins: LAX, ONT (Ontario), SNA (John Wayne)
+   Destinations: Tokyo, Ho Chi Minh City, Nha Trang, Seoul, Mexico City
+   Passengers: 2  │  Trip: 7 days  │  Interval: 180s
+   Chase Sapphire Reserve: 1.5¢/pt
+   Targets: ≤$1,200 BUY NOW  |  ≤$1,600 GOOD  (2 pax RT)
+   Log: /Users/anguyen7/travel-scraper/prices.json
+   Live deals page: /Users/anguyen7/travel-scraper/docs/index.html
+
+[1m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✈  TRAVEL TUESDAY MONITOR  │  Check #1  │  09:30:25 AM 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+  Dest              Dates                        Price    / PP  From Stops  Airlines               Season            Chase Pts  Status
+  ───────────────── ──────────────────────── ───────── ─────── ───── ─────  ────────────────────── ──────────────── ──────────  ────────────
