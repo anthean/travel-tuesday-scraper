@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Tuesday Live Deals</title>
+<style>
+  :root { --bg:#fafaf8; --fg:#1a1a1a; --muted:#6b6b6b; --surface:#fff; --border:#e2e0db; --green:#2d7a4f; --green-bg:#edf7f1; --yellow:#b8860b; --yellow-bg:#fdf6e3; --red:#c44b2b; --accent:#c44b2b; --chase:#004977; }
+  @media(prefers-color-scheme:dark) { :root { --bg:#141413; --fg:#e8e7e3; --muted:#9a9890; --surface:#1e1e1c; --border:#333330; --green:#5ec48a; --green-bg:#1a2b22; --yellow:#d4a62a; --yellow-bg:#2a2510; --red:#e06b4f; --accent:#e06b4f; --chase:#5ba8d9; } }
+  body { font-family:'DM Sans',system-ui,sans-serif; background:var(--bg); color:var(--fg); margin:0; padding:1rem; line-height:1.5; }
+  .wrap { max-width:1100px; margin:0 auto; }
+  h1 { font-family:'Space Mono',monospace; font-size:1.3rem; margin:0 0 0.25rem; }
+  .sub { color:var(--muted); font-size:0.85rem; margin-bottom:1.25rem; }
+  .best-row { display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1.5rem; }
+  .best-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:0.65rem 0.85rem; min-width:180px; flex:1; }
+  .best-dest { font-size:0.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; font-weight:600; }
+  .best-price { font-family:'Space Mono',monospace; font-size:1.4rem; font-weight:700; color:var(--green); }
+  .best-detail { font-size:0.75rem; color:var(--chase); }
+  .best-dates { font-size:0.72rem; color:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+  th { text-align:left; padding:0.4rem 0.5rem; border-bottom:2px solid var(--border); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); font-weight:600; }
+  td { padding:0.45rem 0.5rem; border-bottom:1px solid var(--border); }
+  tr:hover { background:var(--surface); }
+  .buy-row { background:var(--green-bg); }
+  .good-row { background:var(--yellow-bg); }
+  .rank { color:var(--muted); font-weight:600; width:2rem; }
+  .price { font-family:'Space Mono',monospace; font-weight:700; font-size:0.95rem; }
+  .pts { font-family:'Space Mono',monospace; color:var(--chase); font-size:0.78rem; }
+  .airlines { max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .badge { font-size:0.68rem; font-weight:700; padding:0.15rem 0.4rem; border-radius:4px; white-space:nowrap; }
+  .badge.buy { background:var(--green-bg); color:var(--green); border:1px solid var(--green); }
+  .badge.good { background:var(--yellow-bg); color:var(--yellow); border:1px solid var(--yellow); }
+  .badge.over { color:var(--muted); }
+  .links { white-space:nowrap; }
+  .links a { color:var(--accent); text-decoration:none; font-size:0.78rem; padding:0.2rem 0.45rem; border:1px solid var(--accent); border-radius:4px; margin-right:0.25rem; }
+  .links a:hover { background:var(--accent); color:var(--bg); }
+  .footer { margin-top:1.5rem; color:var(--muted); font-size:0.72rem; border-top:1px solid var(--border); padding-top:0.5rem; }
+  .refresh { font-family:'Space Mono',monospace; font-size:0.75rem; color:var(--muted); }
+  @media(max-width:800px) { table { font-size:0.75rem; } .airlines { max-width:120px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>✈ Travel Tuesday Live Deals</h1>
+  <div class="sub">Check #1 · 11:33:42 PM · 2 passengers · 7-day round trips · LAX / ONT / SNA<br>
+  <span class="refresh">Auto-refreshes every scan. Open this file: <code>/Users/anguyen7/travel-scraper/docs/index.html</code></span></div>
+
+  <div class="best-row"><div class="best-card"><div class="best-dest">Tokyo</div><div class="best-price">$994</div><div class="best-detail">66,267 pts · LAX · Cathay Pacific</div><div class="best-dates">2027-03-15 → 2027-03-22</div></div>
+<div class="best-card"><div class="best-dest">Ho Chi Minh City</div><div class="best-price">$766</div><div class="best-detail">51,067 pts · LAX · Korean Air</div><div class="best-dates">2027-03-15 → 2027-03-22</div></div>
+<div class="best-card"><div class="best-dest">Nha Trang</div><div class="best-price">$966</div><div class="best-detail">64,400 pts · LAX · Korean Air</div><div class="best-dates">2027-03-15 → 2027-03-22</div></div>
+<div class="best-card"><div class="best-dest">Mexico City</div><div class="best-price">$235</div><div class="best-detail">15,667 pts · LAX · Aeroenlaces Nacionales</div><div class="best-dates">2027-03-15 → 2027-03-22</div></div>
+</div>
+
+  <table>
+    <thead><tr><th>#</th><th>Price</th><th>Destination</th><th>Dates</th><th>From</th><th>Stops</th><th>Airlines</th><th>Chase Pts</th><th>Status</th><th>Book</th></tr></thead>
+    <tbody><tr class="good-row">
+  <td class="rank">1</td>
+  <td class="price">$235</td>
+  <td>Mexico City</td>
+  <td>2027-03-15 → 2027-03-22</td>
+  <td>LAX</td>
+  <td>1</td>
+  <td class="airlines">Aeroenlaces Nacionales</td>
+  <td class="pts">15,667</td>
+  <td><span class="badge good">GOOD</span></td>
+  <td class="links"><a href="https://www.kayak.com/flights/LAX-MEX/2027-03-15/2027-03-22/2adults?sort=price_a" target="_blank">Kayak</a> <a href="https://www.google.com/travel/flights?q=Flights+from+LAX+to+MEX+on+2027-03-15+through+2027-03-22+2+adults" target="_blank">Google</a></td>
+</tr>
+<tr class="good-row">
+  <td class="rank">2</td>
+  <td class="price">$766</td>
+  <td>Ho Chi Minh City</td>
+  <td>2027-03-15 → 2027-03-22</td>
+  <td>LAX</td>
+  <td>1</td>
+  <td class="airlines">Korean Air</td>
+  <td class="pts">51,067</td>
+  <td><span class="badge good">GOOD</span></td>
+  <td class="links"><a href="https://www.kayak.com/flights/LAX-SGN/2027-03-15/2027-03-22/2adults?sort=price_a" target="_blank">Kayak</a> <a href="https://www.google.com/travel/flights?q=Flights+from+LAX+to+SGN+on+2027-03-15+through+2027-03-22+2+adults" target="_blank">Google</a></td>
+</tr>
+<tr class="">
+  <td class="rank">3</td>
+  <td class="price">$966</td>
+  <td>Nha Trang</td>
+  <td>2027-03-15 → 2027-03-22</td>
+  <td>LAX</td>
+  <td>1</td>
+  <td class="airlines">Korean Air</td>
+  <td class="pts">64,400</td>
+  <td><span class="badge over">+49%</span></td>
+  <td class="links"><a href="https://www.kayak.com/flights/LAX-CXR/2027-03-15/2027-03-22/2adults?sort=price_a" target="_blank">Kayak</a> <a href="https://www.google.com/travel/flights?q=Flights+from+LAX+to+CXR+on+2027-03-15+through+2027-03-22+2+adults" target="_blank">Google</a></td>
+</tr>
+<tr class="">
+  <td class="rank">4</td>
+  <td class="price">$994</td>
+  <td>Tokyo</td>
+  <td>2027-03-15 → 2027-03-22</td>
+  <td>LAX</td>
+  <td>1</td>
+  <td class="airlines">Cathay Pacific</td>
+  <td class="pts">66,267</td>
+  <td><span class="badge over">+53%</span></td>
+  <td class="links"><a href="https://www.kayak.com/flights/LAX-TYO/2027-03-15/2027-03-22/2adults?sort=price_a" target="_blank">Kayak</a> <a href="https://www.google.com/travel/flights?q=Flights+from+LAX+to+TYO+on+2027-03-15+through+2027-03-22+2+adults" target="_blank">Google</a></td>
+</tr>
+</tbody>
+  </table>
+
+  <div class="footer">
+    Prices are for 2 passengers round-trip from Google Flights. Chase points at 1.5¢/pt (Reserve).
+    Targets: Asia ≤$650 BUY NOW / ≤$800 GOOD · Mexico ≤$230 BUY NOW / ≤$300 GOOD
+  </div>
+</div>
+<script>setTimeout(()=>location.reload(), 200000);</script>
+</body>
+</html>
