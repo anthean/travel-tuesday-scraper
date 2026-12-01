@@ -1,0 +1,5 @@
+.venv/
+prices.json
+best_prices.json
+debug_*.html
+__pycache__/
