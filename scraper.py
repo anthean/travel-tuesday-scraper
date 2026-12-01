@@ -88,6 +88,15 @@ CHASE_CPP = 0.015       # Chase Sapphire Reserve: 1.5 cents per point
 
 LOG_FILE = Path(__file__).parent / "prices.json"
 BEST_FILE = Path(__file__).parent / "best_prices.json"
+DOCS_DIR = Path(__file__).parent / "docs"
+HTML_FILE = DOCS_DIR / "index.html"
+
+DEST_CODES = {
+    "Tokyo": "TYO",
+    "Ho Chi Minh City": "SGN",
+    "Nha Trang": "CXR",
+    "Mexico City": "MEX",
+}
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # TERMINAL COLORS
@@ -143,6 +152,156 @@ def origin_name(airport_name: str) -> str:
         "John Wayne Airport": "SNA",
     }
     return mapping.get(airport_name, airport_name[:20])
+
+
+GITHUB_PAGES_URL = "https://anthean.github.io/travel-tuesday-scraper/"
+
+
+def push_html():
+    """Commit and push the deals page to GitHub for Pages."""
+    try:
+        repo_dir = Path(__file__).parent
+        subprocess.run(["git", "add", "docs/index.html"], cwd=repo_dir, capture_output=True, timeout=10)
+        subprocess.run(
+            ["git", "commit", "-m", f"Update deals {datetime.now().strftime('%I:%M %p')}"],
+            cwd=repo_dir, capture_output=True, timeout=10,
+        )
+        subprocess.run(["git", "push"], cwd=repo_dir, capture_output=True, timeout=30)
+    except Exception:
+        pass
+
+
+def write_html(check_results: list[dict], session_best: dict, check_num: int, ts: datetime):
+    """Write a live deals HTML page with clickable booking links."""
+    rows_html = ""
+    sorted_results = sorted(
+        [r for r in check_results if r.get("price")],
+        key=lambda r: r["price"],
+    )
+
+    for i, r in enumerate(sorted_results, 1):
+        price = r["price"]
+        dest = r["route"]
+        dates = r["dates"]
+        origin = r.get("origin", "LAX")
+        stops = r.get("stops", "?")
+        airlines = r.get("airlines", "—")
+        pts = chase_pts(price)
+        dest_code = DEST_CODES.get(dest, "")
+
+        # Parse dates for booking links
+        dep_date = dates.split(" → ")[0].strip() if " → " in dates else ""
+        ret_date = dates.split(" → ")[1].strip() if " → " in dates else ""
+
+        kayak_url = f"https://www.kayak.com/flights/{origin}-{dest_code}/{dep_date}/{ret_date}/2adults?sort=price_a"
+        google_url = f"https://www.google.com/travel/flights?q=Flights+from+{origin}+to+{dest_code}+on+{dep_date}+through+{ret_date}+2+adults"
+
+        # Find target/good for this route
+        target = 650
+        good = 800
+        for rt in ROUTES:
+            if rt["label"] == dest:
+                target = rt["target"]
+                good = rt["good"]
+                break
+
+        if price <= target:
+            badge = '<span class="badge buy">BUY NOW</span>'
+            row_class = "buy-row"
+        elif price <= good:
+            badge = '<span class="badge good">GOOD</span>'
+            row_class = "good-row"
+        else:
+            pct = ((price - target) / target) * 100
+            badge = f'<span class="badge over">+{pct:.0f}%</span>'
+            row_class = ""
+
+        rows_html += f"""<tr class="{row_class}">
+  <td class="rank">{i}</td>
+  <td class="price">${price:,.0f}</td>
+  <td>{dest}</td>
+  <td>{dates}</td>
+  <td>{origin}</td>
+  <td>{stops}</td>
+  <td class="airlines">{airlines}</td>
+  <td class="pts">{pts:,}</td>
+  <td>{badge}</td>
+  <td class="links"><a href="{kayak_url}" target="_blank">Kayak</a> <a href="{google_url}" target="_blank">Google</a></td>
+</tr>\n"""
+
+    # Session best summary
+    best_html = ""
+    for rt in ROUTES:
+        rkey = rt["label"]
+        if rkey in session_best:
+            sb = session_best[rkey]
+            pts = chase_pts(sb["price"])
+            best_html += f'<div class="best-card"><div class="best-dest">{rkey}</div><div class="best-price">${sb["price"]:,.0f}</div><div class="best-detail">{pts:,} pts · {sb["origin"]} · {sb["airlines"][:30]}</div><div class="best-dates">{sb["dates"]}</div></div>\n'
+
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Tuesday Live Deals</title>
+<style>
+  :root {{ --bg:#fafaf8; --fg:#1a1a1a; --muted:#6b6b6b; --surface:#fff; --border:#e2e0db; --green:#2d7a4f; --green-bg:#edf7f1; --yellow:#b8860b; --yellow-bg:#fdf6e3; --red:#c44b2b; --accent:#c44b2b; --chase:#004977; }}
+  @media(prefers-color-scheme:dark) {{ :root {{ --bg:#141413; --fg:#e8e7e3; --muted:#9a9890; --surface:#1e1e1c; --border:#333330; --green:#5ec48a; --green-bg:#1a2b22; --yellow:#d4a62a; --yellow-bg:#2a2510; --red:#e06b4f; --accent:#e06b4f; --chase:#5ba8d9; }} }}
+  body {{ font-family:'DM Sans',system-ui,sans-serif; background:var(--bg); color:var(--fg); margin:0; padding:1rem; line-height:1.5; }}
+  .wrap {{ max-width:1100px; margin:0 auto; }}
+  h1 {{ font-family:'Space Mono',monospace; font-size:1.3rem; margin:0 0 0.25rem; }}
+  .sub {{ color:var(--muted); font-size:0.85rem; margin-bottom:1.25rem; }}
+  .best-row {{ display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1.5rem; }}
+  .best-card {{ background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:0.65rem 0.85rem; min-width:180px; flex:1; }}
+  .best-dest {{ font-size:0.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; font-weight:600; }}
+  .best-price {{ font-family:'Space Mono',monospace; font-size:1.4rem; font-weight:700; color:var(--green); }}
+  .best-detail {{ font-size:0.75rem; color:var(--chase); }}
+  .best-dates {{ font-size:0.72rem; color:var(--muted); }}
+  table {{ width:100%; border-collapse:collapse; font-size:0.82rem; }}
+  th {{ text-align:left; padding:0.4rem 0.5rem; border-bottom:2px solid var(--border); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); font-weight:600; }}
+  td {{ padding:0.45rem 0.5rem; border-bottom:1px solid var(--border); }}
+  tr:hover {{ background:var(--surface); }}
+  .buy-row {{ background:var(--green-bg); }}
+  .good-row {{ background:var(--yellow-bg); }}
+  .rank {{ color:var(--muted); font-weight:600; width:2rem; }}
+  .price {{ font-family:'Space Mono',monospace; font-weight:700; font-size:0.95rem; }}
+  .pts {{ font-family:'Space Mono',monospace; color:var(--chase); font-size:0.78rem; }}
+  .airlines {{ max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }}
+  .badge {{ font-size:0.68rem; font-weight:700; padding:0.15rem 0.4rem; border-radius:4px; white-space:nowrap; }}
+  .badge.buy {{ background:var(--green-bg); color:var(--green); border:1px solid var(--green); }}
+  .badge.good {{ background:var(--yellow-bg); color:var(--yellow); border:1px solid var(--yellow); }}
+  .badge.over {{ color:var(--muted); }}
+  .links {{ white-space:nowrap; }}
+  .links a {{ color:var(--accent); text-decoration:none; font-size:0.78rem; padding:0.2rem 0.45rem; border:1px solid var(--accent); border-radius:4px; margin-right:0.25rem; }}
+  .links a:hover {{ background:var(--accent); color:var(--bg); }}
+  .footer {{ margin-top:1.5rem; color:var(--muted); font-size:0.72rem; border-top:1px solid var(--border); padding-top:0.5rem; }}
+  .refresh {{ font-family:'Space Mono',monospace; font-size:0.75rem; color:var(--muted); }}
+  @media(max-width:800px) {{ table {{ font-size:0.75rem; }} .airlines {{ max-width:120px; }} }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>✈ Travel Tuesday Live Deals</h1>
+  <div class="sub">Check #{check_num} · {ts.strftime('%I:%M:%S %p')} · 2 passengers · 7-day round trips · LAX / ONT / SNA<br>
+  <span class="refresh">Auto-refreshes every scan. Open this file: <code>{HTML_FILE}</code></span></div>
+
+  <div class="best-row">{best_html}</div>
+
+  <table>
+    <thead><tr><th>#</th><th>Price</th><th>Destination</th><th>Dates</th><th>From</th><th>Stops</th><th>Airlines</th><th>Chase Pts</th><th>Status</th><th>Book</th></tr></thead>
+    <tbody>{rows_html}</tbody>
+  </table>
+
+  <div class="footer">
+    Prices are for 2 passengers round-trip from Google Flights. Chase points at 1.5¢/pt (Reserve).
+    Targets: Asia ≤$650 BUY NOW / ≤$800 GOOD · Mexico ≤$230 BUY NOW / ≤$300 GOOD
+  </div>
+</div>
+<script>setTimeout(()=>location.reload(), 200000);</script>
+</body>
+</html>"""
+    DOCS_DIR.mkdir(exist_ok=True)
+    HTML_FILE.write_text(html)
+    push_html()
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -251,6 +410,7 @@ def run(args):
     print(f"   Chase Sapphire Reserve: {CHASE_CPP * 100:.1f}¢/pt")
     print(f"   Targets: ≤${ROUTES[0]['target']:,} BUY NOW  |  ≤${ROUTES[0]['good']:,} GOOD  (2 pax RT)")
     print(f"   Log: {LOG_FILE}")
+    print(f"   Live deals page: {HTML_FILE}")
 
     dates = DATE_WINDOWS
     if args.dates:
@@ -355,6 +515,9 @@ def run(args):
                 log["checks"] = []
             log["checks"].append({"timestamp": ts.isoformat(), "results": check_results})
             save_json(LOG_FILE, log)
+
+            # Write live HTML dashboard
+            write_html(check_results, session_best, check_num, ts)
 
             # Session summary
             print(f"\n  {W}── Session Best (across all checks) ──{X}")
